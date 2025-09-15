@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flores Animadas</title>
+    <style>
+        *, *::after, *::before {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-bg: linear-gradient(to top, #010329, #000005);
+            --color-glass: linear-gradient(to left, #142544, #1a9092);
+            --color-water: linear-gradient(to left, #142544, #1b6d6e);
+        }
+
+        body {
+            background: var(--color-bg);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+        }
+
+        .mensaje {
+            position: absolute;
+            top: 2vmin;
+            width: 100%;
+            text-align: center;
+            font-size: 4vmin;
+            color: #ffeb3b;
+            font-weight: bold;
+            text-shadow: 2px 2px 5px #000;
+            animation: subir 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes subir {
+            0% { transform: translateY(0); opacity: 0; }
+            50% { transform: translateY(-1vmin); opacity: 1; }
+            100% { transform: translateY(-2vmin); opacity: 1; }
+        }
+
+        .corazon {
+            position: absolute;
+            top: 6vmin; 
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 150px;
+        }
+
+        .corazon path {
+            fill: none; 
+            stroke: red;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 100;
+            stroke-dashoffset: 100;
+            animation: trazo 2s forwards, latido 1s ease-in-out 2s infinite;
+            transform-origin: center;
+        }
+
+        @keyframes trazo {
+            from { stroke-dashoffset: 100; }
+            to { stroke-dashoffset: 0; }
+        }
+
+        @keyframes latido {
+            0%, 100% { transform: scale(1); }
+            25%, 75% { transform: scale(1.1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .flor { position: relative; }
+        .flor__vidrio {
+            width: 20vmin;
+            height: 30vmin;
+            background: var(--color-glass);
+            clip-path: polygon(0 0, 100% 0, 85% 100%, 15% 100%);
+            opacity: 0.8;
+            position: relative;
+        }
+        .flor__vidrio::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            background-color: #182843;
+            width: 100%;
+            height: 2vmin;
+        }
+        .flor__vidrio::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            background: var(--color-water);
+            width: 100%;
+            height: 15vmin;
+        }
+
+        .flor-pp { position: absolute; left: 45%; bottom: 2vmin; }
+        .flor-pp--2 { left: 50%; bottom: 5%; transform-origin: bottom 10%; transform: rotate(20deg); }
+        .flor-pp--3 { left: 30%; bottom: 5%; transform-origin: bottom 10%; transform: rotate(-10deg); }
+        .flor-pp--3 .flor_l { height: 45vmin; position: relative; background: linear-gradient(to top, #142544, #104d4e); }
+        .flor-pp--2 .flor_l { height: 45vmin; }
+        .flor-pp--3 .f { transform: translate(-350%, -50%) rotate(-120deg); }
+        .flor-pp--2 .f { transform: translateX(-50%) rotate(20deg); }
+
+        .flor_l {
+            width: 2vmin;
+            height: 56vmin;
+            background: linear-gradient(to top left, #82fdff 20%, #142544, #104d4e);
+            border-radius: 4vmin;
+        }
+
+        .f {
+            position: absolute;
+            top: 1vmin;
+            left: 50%;
+            transform: translateX(-50%) rotate(-10deg);
+            width: 2vmin;
+            height: 2vmin;
+        }
+
+        .hoja {
+            position: absolute;
+            left: 50%;
+            bottom: 2vmin;
+            transform: translateX(-50%);
+            width: 5vmin;
+            height: 14vmin;
+            background: linear-gradient(to bottom, #ffa085, #fa7373, #1a233a 99%);
+            clip-path: ellipse(50% 50% at 50% 50%);
+            transform-origin: center bottom;
+            animation: flor-abierta 2s 1s backwards;
+        }
+
+        .hoja--1 { width: 10vmin; height: 12vmin; bottom: 3vmin; border-radius: 50% 50% 50% 50% / 80% 80% 20% 20%; background-color: #e24f5f; animation: abierto-flujo-medio 1.4s 1s backwards; }
+        .hoja--2 { transform: translateX(-50%) rotate(-30deg); }
+        .hoja--3 { transform: translateX(-50%) rotate(-50deg); }
+        .hoja--4 { transform: translateX(-50%) rotate(-70deg); }
+        .hoja--5 { transform: translateX(-50%) rotate(30deg); }
+        .hoja--6 { transform: translateX(-50%) rotate(50deg); }
+        .hoja--7 { transform: translateX(-50%) rotate(70deg); }
+        .hoja--8 { width: 13vmin; height: 11vmin; bottom: 6vmin; left: -30%; border-radius: 10vmin 2vmin 10vmin 2vmin; transform: rotate(-55deg); background: linear-gradient(to bottom left, #ffa085, #eb8b8b, #492f2f 98%); }
+
+        .flor__caida--amarilla { animation: flor-caida-amarilla 8s 1.2s linear forwards; }
+        .flor__caida--rosa { animation: flor-caida-rosa 5s 1.2s linear forwards; }
+        .flor__caida--purpura { animation: flor-caida-morada 6s 1.2s linear forwards, flor-cayendo 6s 7.2s linear infinite; }
+
+        @keyframes flor-abierta { 0% { transform: translateX(-50%) rotate(0); } }
+        @keyframes abierto-flujo-medio { 0% { opacity: 0; transform: translateX(-50%) scale(0); } }
+        @keyframes flor-caida-rosa { 0% { transform: rotate(-55deg); } 50% { transform: rotateX(-100deg); } 100% { transform: translate(2vmin, 28vmin); } }
+        @keyframes flor-caida-amarilla { 0% { transform: rotate(-55deg); } 50% { bottom: 3vmin; transform: rotateX(-100deg); } 100% { transform: translate(2vmin, 70vmin) rotate(150deg); } }
+        @keyframes flor-caida-morada { 0% { transform: rotate(-50deg); } 25% { bottom: 1vmin; transform: rotateX(-100deg); perspective: 0px; } 50% { perspective: 0px; transform: translate(-30vmin, 2vmin) rotate(90deg); } 75% { perspective: 0px; transform: translate(-34vmin, -2vmin); } 100% { transform-origin: center; transform: translate(-34vmin, -2vmin) rotateY(-80deg) rotateX(35deg); } }
+        @keyframes flor-cayendo { 0%,100% { transform-origin: center; transform: translate(-34vmin, -2vmin) rotateY(-80deg) rotateX(35deg); } 25% { transform-origin: center; transform: translate(-34.4vmin, -2vmin) rotateY(-84deg) rotateX(35deg); } 50% { transform-origin: center; transform: translate(-32vmin, -4.2vmin) rotateY(-80deg) rotateX(35deg); } 75% { transform-origin: center; transform: translate(-36vmin, 1.1vmin) rotateY(-80deg) rotateX(35deg); } }
+
+    </style>
+</head>
+<body>
+<div class="mensaje">¡Feliz Día del Programador!</div>
+
+<svg class="corazon" viewBox="0 0 24 24">
+    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 
+             2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09
+             C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5
+             c0 3.78-3.4 6.86-8.55 11.54L12 21.35z">
+        <animate attributeName="stroke-dashoffset" from="100" to="0" dur="2s" fill="freeze" />
+    </path>
+</svg>
+<div class="flor">
+    <div class="flor-pp">
+        <div class="flor_l"></div>
+        <div class="f">
+            <div class="hoja hoja--1"></div>
+            <div class="hoja hoja--2"></div>
+            <div class="hoja hoja--3"></div>
+            <div class="hoja hoja--4"></div>
+            <div class="hoja hoja--5"></div>
+            <div class="hoja hoja--6"></div>
+            <div class="hoja hoja--7"></div>
+            <div class="hoja hoja--8 flor__caida--amarilla"></div>
+        </div>
+    </div>
+
+    <div class="flor-pp flor-pp--2">
+        <div class="flor_l"></div>
+        <div class="f">
+            <div class="hoja hoja--1"></div>
+            <div class="hoja hoja--2"></div>
+            <div class="hoja hoja--3"></div>
+            <div class="hoja hoja--4"></div>
+            <div class="hoja hoja--5"></div>
+            <div class="hoja hoja--6"></div>
+            <div class="hoja hoja--7"></div>
+            <div class="hoja hoja--8 flor__caida--rosa"></div>
+        </div>
+    </div>
+
+    <div class="flor-pp flor-pp--3">
+        <div class="flor_l"></div>
+        <div class="f">
+            <div class="hoja hoja--1"></div>
+            <div class="hoja hoja--2"></div>
+            <div class="hoja hoja--3"></div>
+            <div class="hoja hoja--4"></div>
+            <div class="hoja hoja--5"></div>
+            <div class="hoja hoja--6"></div>
+            <div class="hoja hoja--7"></div>
+            <div class="hoja hoja--8 flor__caida--purpura"></div>
+        </div>
+    </div>
+
+    <div class="flor__vidrio"></div>
+</div>
+
+</body>
+</html>
